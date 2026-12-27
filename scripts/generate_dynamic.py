@@ -370,7 +370,7 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
     n_seg = 14
     seg_els = []
     for i in range(n_seg - 1, -1, -1):
-        delay = -(i * 0.145)
+        delay = -((n_seg - 1 - i) * 0.145)
         progress = i / (n_seg - 1)
         if i == 0:
             shape = (
