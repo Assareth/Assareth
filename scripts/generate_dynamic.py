@@ -303,18 +303,20 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
     ripples = []
     month_labels = []
     last_month = ""
+    last_month_col = -99
     spice_nodes: list[tuple[int, int, int]] = []
 
     for ci, week in enumerate(weeks):
         days = week["contributionDays"]
         if days:
             m = datetime.strptime(days[0]["date"], "%Y-%m-%d").strftime("%b").upper()
-            if m != last_month and ci < n_cols - 2:
+            if m != last_month and (ci - last_month_col) >= 3 and ci < n_cols - 2:
                 mx = gx + ci * (cell + gap)
                 month_labels.append(
                     f'<text x="{mx:.1f}" y="{gy - 8:.1f}" class="mono" font-size="10.8" font-weight="600" letter-spacing="1.0" fill="{t.text_dim}">{m}</text>'
                 )
                 last_month = m
+                last_month_col = ci
         for day in days:
             ri = day["weekday"]
             cnt = day["contributionCount"]

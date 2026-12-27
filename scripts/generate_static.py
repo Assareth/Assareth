@@ -69,13 +69,13 @@ def build_banner(t: Theme) -> str:
     word_paths, total_w, left_x = assareth_wordmark_paths(cx=cx, cy=124.0, letter_h=60.0, letter_w=44.0, gap=22.0)
     wordmark_els = []
     for i, d in enumerate(word_paths):
-        delay = 0.22 + i * 0.05
+        delay = 0.12 + i * 0.035
         wordmark_els.append(
             f'<path d="{d}" fill="none" stroke="url(#wordGrad)" stroke-width="4.4" '
             f'stroke-linecap="square" stroke-linejoin="miter" pathLength="100" '
             f'stroke-dasharray="100" stroke-dashoffset="100">'
             f'<animate attributeName="stroke-dashoffset" from="100" to="0" '
-            f'dur="0.95s" begin="{delay:.2f}s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>'
+            f'dur="0.72s" begin="{delay:.2f}s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>'
             f"</path>"
         )
 
@@ -235,9 +235,9 @@ def build_banner(t: Theme) -> str:
           ENGINEERING THE UNKNOWN
           <animate attributeName="opacity" from="0" to="0.96" dur="0.8s" begin="1.1s" fill="freeze"/>
         </text>
-        <text x="{cx:.0f}" y="226" font-size="12.2" letter-spacing="2.4" fill="{t.spice_bright if t.name == 'dark' else t.spice_deep}" opacity="0">
+        <text x="{cx:.0f}" y="226" font-size="12.2" font-weight="600" letter-spacing="2.4" fill="{t.text_muted if t.name == 'dark' else t.text}" opacity="0">
           ERSI ZYKA · COMPUTER ENGINEERING @ UNIPI · AI · ROBOTICS · SYSTEMS
-          <animate attributeName="opacity" from="0" to="0.94" dur="0.8s" begin="1.45s" fill="freeze"/>
+          <animate attributeName="opacity" from="0" to="0.96" dur="0.7s" begin="1.15s" fill="freeze"/>
         </text>
       </g>
 
