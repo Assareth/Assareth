@@ -18,7 +18,7 @@
       <stop offset="55%" stop-color="#DF9A4E"/>
       <stop offset="100%" stop-color="#D9B080"/>
     </linearGradient>
-    <linearGradient id="wordGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="wordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="188">
       <stop offset="0%" stop-color="#1F1610"/>
       <stop offset="100%" stop-color="#6E441F"/>
     </linearGradient>
@@ -109,7 +109,7 @@
       </g>
 
       <!-- Top telemetry strip -->
-      <g class="mono" font-size="10.5" letter-spacing="2.6" fill="#5C4430" opacity="0.88">
+      <g class="mono" font-size="10.5" letter-spacing="2.6" fill="#4F3926" opacity="0.88">
         <text x="54" y="28">ARR-43.7228 // 10.4017</text>
         <text x="1146" y="28" text-anchor="end">IMPERIAL ARCHIVE · ASSARETH</text>
       </g>

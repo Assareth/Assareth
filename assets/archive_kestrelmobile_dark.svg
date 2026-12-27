@@ -55,13 +55,13 @@
 
       <!-- Title -->
       <text x="28" y="64" class="sans" font-size="25" font-weight="700" letter-spacing="0.8" fill="#EFE0CA">KestrelMobile</text>
-      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#785E45">ANDROID-ONLY FORK OF NUVIO MOBILE (GPLv3)</text>
+      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#A88968">ANDROID-ONLY FORK OF NUVIO MOBILE (GPLv3)</text>
 
       <!-- Description -->
-      <text x="28" y="104" class="sans" font-size="12.5" fill="#B89B7A">Streamlined Android media client with local-first</text><text x="28" y="122" class="sans" font-size="12.5" fill="#B89B7A">defaults, memory and catalog optimizations, and</text><text x="28" y="140" class="sans" font-size="12.5" fill="#B89B7A">reproducible emulator benchmark audits.</text>
+      <text x="28" y="104" class="sans" font-size="12.5" fill="#D1B595">Streamlined Android media client with local-first</text><text x="28" y="122" class="sans" font-size="12.5" fill="#D1B595">defaults, memory and catalog optimizations, and</text><text x="28" y="140" class="sans" font-size="12.5" fill="#D1B595">reproducible emulator benchmark audits.</text>
 
       <!-- Tech Tags -->
-      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Kotlin</text><rect x="95.4" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="128.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Android</text><rect x="169.7" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="202.9" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Compose</text><rect x="244.0" y="166" width="46.0" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="267.0" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Perf</text>
+      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Kotlin</text><rect x="95.4" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="128.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Android</text><rect x="169.7" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="202.9" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Compose</text><rect x="244.0" y="166" width="46.0" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="267.0" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Perf</text>
 
       <!-- Arrow indicator -->
       <g class="mono" font-size="11" fill="#C99457">

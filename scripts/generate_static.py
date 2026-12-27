@@ -105,7 +105,7 @@ def build_banner(t: Theme) -> str:
       <stop offset="55%" stop-color="{t.sun_mid}"/>
       <stop offset="100%" stop-color="{t.sun_halo}"/>
     </linearGradient>
-    <linearGradient id="wordGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="wordGrad" gradientUnits="userSpaceOnUse" x1="0" y1="124" x2="0" y2="188">
       <stop offset="0%" stop-color="{t.text}"/>
       <stop offset="100%" stop-color="{t.spice_bright if t.name == 'dark' else t.spice_deep}"/>
     </linearGradient>
@@ -425,8 +425,8 @@ def build_fremen_mentat(t: Theme) -> str:
     ]
 
     term_els = []
-    ty0 = 84
-    step_y = 19.8
+    ty0 = 75
+    step_y = 18.6
     for i, (kind, text, color, delay) in enumerate(lines):
         y = ty0 + i * step_y
         weight = "600" if kind in ("boot", "lit") else "400"
@@ -439,7 +439,7 @@ def build_fremen_mentat(t: Theme) -> str:
         )
 
     # Diagnostic bars under terminal
-    diag_y = 318
+    diag_y = 324
     bars = [
         ("SYSTEMS", 0.90, t.spice),
         ("AI / ML", 0.84, t.fremen),

@@ -51,13 +51,13 @@
 
       <!-- Title -->
       <text x="28" y="64" class="sans" font-size="25" font-weight="700" letter-spacing="0.8" fill="#EFE0CA">KestrelTV</text>
-      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#785E45">ANDROID TV MEDIA PLAYER FORK (GPLv3)</text>
+      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#A88968">ANDROID TV MEDIA PLAYER FORK (GPLv3)</text>
 
       <!-- Description -->
-      <text x="28" y="104" class="sans" font-size="12.5" fill="#B89B7A">Performance-focused Android TV fork of Nuvio TV.</text><text x="28" y="122" class="sans" font-size="12.5" fill="#B89B7A">Hardened Media3 playback, stripped startup stalls,</text><text x="28" y="140" class="sans" font-size="12.5" fill="#B89B7A">integrated updater, tuned for low-RAM Smart TVs.</text>
+      <text x="28" y="104" class="sans" font-size="12.5" fill="#D1B595">Performance-focused Android TV fork of Nuvio TV.</text><text x="28" y="122" class="sans" font-size="12.5" fill="#D1B595">Hardened Media3 playback, stripped startup stalls,</text><text x="28" y="140" class="sans" font-size="12.5" fill="#D1B595">integrated updater, tuned for low-RAM Smart TVs.</text>
 
       <!-- Tech Tags -->
-      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Kotlin</text><rect x="95.4" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="128.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Compose</text><rect x="169.7" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="199.4" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Media3</text><rect x="237.1" y="166" width="87.0" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="280.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#B89B7A">Android TV</text>
+      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Kotlin</text><rect x="95.4" y="166" width="66.3" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="128.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Compose</text><rect x="169.7" y="166" width="59.4" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="199.4" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Media3</text><rect x="237.1" y="166" width="87.0" height="21" rx="4" fill="#1D1510" stroke="#3A281C" stroke-width="0.9"/><text x="280.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#D1B595">Android TV</text>
 
       <!-- Arrow indicator -->
       <g class="mono" font-size="11" fill="#F0BE78">
