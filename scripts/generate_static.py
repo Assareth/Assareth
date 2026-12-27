@@ -398,7 +398,7 @@ def build_fremen_mentat(t: Theme) -> str:
           <animate attributeName="opacity" from="0" to="1" dur="0.36s" begin="0.68s" fill="freeze"/>
         </text>
         <text x="{tx}" y="158" class="sans" font-size="16" font-weight="500" fill="{t.text}" opacity="0">
-          AI · Systems · Automation · Self-Hosting
+          AI · Automation · Always Learning
           <animate attributeName="opacity" from="0" to="1" dur="0.36s" begin="0.92s" fill="freeze"/>
         </text>
         <text x="{tx}" y="190" class="mono" font-size="14.5" fill="{spice_accent}" opacity="0">

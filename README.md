@@ -17,7 +17,7 @@
 </picture>
 </div>
 
-<h3 align="center">Featured Projects</h3>
+<h3 align="center">◈ IMPERIAL ARCHIVES ◈</h3>
 
 <table align="center" width="100%">
   <tr>
@@ -43,10 +43,10 @@
 </table>
 
 <p align="center">
-  <a href="https://github.com/Assareth?tab=repositories">View all repositories ↗</a>
+  <a href="https://github.com/Assareth?tab=repositories">Explore all archives ↗</a>
 </p>
 
-<h3 align="center">Activity</h3>
+<h3 align="center">◈ SPICE HARVEST ◈</h3>
 
 <div align="center">
 <picture>
