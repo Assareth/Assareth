@@ -2,36 +2,24 @@
 <!-- Pure procedural SVG + CSS/SMIL animations | Dark & Light theme aware | Auto-synced via GitHub Actions -->
 
 <div align="center">
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner_dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner_light.svg" />
   <img src="./assets/banner_dark.svg" width="100%" alt="ASSARETH — Engineering the Unknown" />
 </picture>
 
-<br />
-
-<p>
-  <a href="#-sietch-terminal--mentat-09"><strong>TERMINAL</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#-imperial-archives"><strong>ARCHIVES</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#-spice-harvest"><strong>TELEMETRY</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#-shai-hulud"><strong>CONTRIBUTION TERRAIN</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/Assareth?tab=repositories"><strong>ALL REPOSITORIES ↗</strong></a>
-</p>
-
+<a href="#-sietch-terminal--mentat-09"><strong>TERMINAL</strong></a>
+&nbsp;·&nbsp;
+<a href="#-imperial-archives"><strong>ARCHIVES</strong></a>
+&nbsp;·&nbsp;
+<a href="#-spice-harvest"><strong>TELEMETRY</strong></a>
+&nbsp;·&nbsp;
+<a href="#-shai-hulud"><strong>SHAI-HULUD</strong></a>
+&nbsp;·&nbsp;
+<a href="https://github.com/Assareth?tab=repositories"><strong>ALL REPOS ↗</strong></a>
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" />
-  <img src="./assets/divider_dark.svg" width="100%" alt="" />
-</picture>
-
-<h2 align="center">▸ SIETCH TERMINAL // MENTAT-09</h2>
+<h3 align="center">▸ SIETCH TERMINAL // MENTAT-09</h3>
 
 <div align="center">
 <picture>
@@ -39,20 +27,12 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/fremen_portrait_light.svg" />
   <img src="./assets/fremen_portrait_dark.svg" width="100%" alt="Fremen portrait with glowing Eyes of Ibad and Mentat terminal displaying Ersi Zyka's engineering profile" />
 </picture>
+
+<strong>Ersi Zyka</strong> (<code>Assareth</code>) — Computer Engineering student at the <strong>University of Pisa, Italy</strong>.<br />
+Building self-hosted systems, Linux automation tools, and efficient software across <strong>AI</strong>, <strong>Embodied AI</strong>, <strong>Robotics</strong>, and <strong>Systems Engineering</strong>.
 </div>
 
-<p align="center">
-  I'm <strong>Ersi Zyka</strong> (<code>Assareth</code>), a Computer Engineering student at the <strong>University of Pisa, Italy</strong>.<br />
-  I build self-hosted systems, Linux automation tools, and high-efficiency software at the intersection of <strong>AI</strong>, <strong>Embodied AI</strong>, <strong>Robotics</strong>, and <strong>Systems Engineering</strong>.
-</p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" />
-  <img src="./assets/divider_dark.svg" width="100%" alt="" />
-</picture>
-
-<h2 align="center">▸ IMPERIAL ARCHIVES</h2>
+<h3 align="center">▸ IMPERIAL ARCHIVES</h3>
 
 <table align="center" width="100%">
   <tr>
@@ -117,13 +97,7 @@
   </tr>
 </table>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" />
-  <img src="./assets/divider_dark.svg" width="100%" alt="" />
-</picture>
-
-<h2 align="center">▸ SPICE HARVEST</h2>
+<h3 align="center">▸ SPICE HARVEST</h3>
 
 <div align="center">
 <picture>
@@ -133,13 +107,7 @@
 </picture>
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider_dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider_light.svg" />
-  <img src="./assets/divider_dark.svg" width="100%" alt="" />
-</picture>
-
-<h2 align="center">▸ SHAI-HULUD</h2>
+<h3 align="center">▸ SHAI-HULUD</h3>
 
 <div align="center">
 <picture>
@@ -148,8 +116,6 @@
   <img src="./assets/shai_hulud_dark.svg" width="100%" alt="Shai-Hulud sandworm crossing Assareth's live GitHub contribution graph" />
 </picture>
 </div>
-
-<br />
 
 <div align="center">
 <picture>

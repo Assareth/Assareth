@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 210" width="580" height="210" role="img" aria-label="Imperial Archive — OpsDeck">
-<title>Imperial Archive — OpsDeck</title><desc>SELF-HOSTED CONTROL PANEL &amp; AI AGENT HUB</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 198" width="510" height="198" role="img" aria-label="Imperial Archive — OpsDeck">
+<title>Imperial Archive — OpsDeck</title><desc>LINUX CONTROL PANEL &amp; AI AGENT HUB</desc>
 <defs>
 
-    <clipPath id="acClip"><rect width="580" height="210" rx="14"/></clipPath>
+    <clipPath id="acClip"><rect width="510" height="198" rx="12"/></clipPath>
     <linearGradient id="acBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FBF6EE"/>
       <stop offset="100%" stop-color="#EDE1CF"/>
     </linearGradient>
     <linearGradient id="acTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#1F6BB8" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#1F6BB8" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#1F6BB8" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#1F6BB8" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#1F6BB8" stop-opacity="0"/>
     </linearGradient>
     
@@ -18,7 +18,7 @@
 
     .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .spin-slow { transform-origin: 488px 104px; animation: spin 26s linear infinite; }
+    .spin-slow { transform-origin: 438px 98px; animation: spin 26s linear infinite; }
     .pulse { animation: pulse 3.2s ease-in-out infinite; }
     .wave { animation: dash 7s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -29,40 +29,31 @@
 </style>
 
     <g clip-path="url(#acClip)">
-      <rect width="580" height="210" fill="url(#acBg)"/>
-      <rect x="0" y="0" width="580" height="2.4" fill="url(#acTop)"/>
+      <rect width="510" height="198" fill="url(#acBg)"/>
+      <rect x="0" y="0" width="510" height="2.6" fill="url(#acTop)"/>
 
-      <!-- Procedural motif on right side -->
       <g opacity="0.92">
-      <g transform="translate(0,0)">
-        <circle class="spin-slow" cx="488" cy="104" r="56" fill="none" stroke="#1F6BB8" stroke-width="0.9" stroke-dasharray="6 8" opacity="0.45"/>
-        <circle cx="488" cy="104" r="38" fill="none" stroke="#8C6239" stroke-width="0.9" opacity="0.6"/>
-        <circle class="pulse" cx="488" cy="104" r="7" fill="#1F6BB8"/>
-        <path class="wave" d="M 420 104 L 448 104 L 458 84 L 470 124 L 484 74 L 498 118 L 510 92 L 520 104 L 552 104"
-              fill="none" stroke="#1F6BB8" stroke-width="1.6" stroke-dasharray="8 4" stroke-linecap="round"/>
+      <g>
+        <circle class="spin-slow" cx="438" cy="98" r="46" fill="none" stroke="#1F6BB8" stroke-width="0.9" stroke-dasharray="6 8" opacity="0.45"/>
+        <circle cx="438" cy="98" r="30" fill="none" stroke="#8C6239" stroke-width="0.9" opacity="0.6"/>
+        <circle class="pulse" cx="438" cy="98" r="6" fill="#1F6BB8"/>
+        <path class="wave" d="M 382 98 L 404 98 L 414 80 L 424 116 L 436 72 L 448 112 L 458 88 L 466 98 L 492 98"
+              fill="none" stroke="#1F6BB8" stroke-width="1.8" stroke-dasharray="8 4" stroke-linecap="round"/>
       </g>
     </g>
 
-      <!-- Archive Header -->
-      <text x="28" y="31" class="mono" font-size="9.5" letter-spacing="2.2" fill="#1F6BB8">ARCHIVE 01 // COMMAND DECK</text>
-      <rect x="483.6" y="18" width="72.4" height="20" rx="4" fill="#1F6BB8" fill-opacity="0.14" stroke="#1F6BB8" stroke-width="0.9" stroke-opacity="0.65"/><text x="519.8" y="31.5" text-anchor="middle" class="mono" font-size="9" letter-spacing="1.2" fill="#1F6BB8">FLAGSHIP</text>
+      <text x="20" y="28" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="#1F6BB8">ARCHIVE 01 // COMMAND DECK</text>
+      <rect x="411.6" y="14" width="80.4" height="22" rx="4" fill="#1F6BB8" fill-opacity="0.14" stroke="#1F6BB8" stroke-width="0.9" stroke-opacity="0.72"/><text x="451.8" y="29" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" letter-spacing="1.0" fill="#1F6BB8">FLAGSHIP</text>
 
-      <!-- Title -->
-      <text x="28" y="64" class="sans" font-size="25" font-weight="700" letter-spacing="0.8" fill="#1F1610">OpsDeck</text>
-      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#6B5139">SELF-HOSTED CONTROL PANEL &amp; AI AGENT HUB</text>
+      <text x="20" y="58" class="sans" font-size="27" font-weight="700" letter-spacing="0.4" fill="#1F1610">OpsDeck</text>
+      <text x="20" y="76" class="mono" font-size="11" letter-spacing="1.0" fill="#6B5139">LINUX CONTROL PANEL &amp; AI AGENT HUB</text>
 
-      <!-- Description -->
-      <text x="28" y="104" class="sans" font-size="12.5" fill="#4F3926">Unified Linux server control panel with live telemetry,</text><text x="28" y="122" class="sans" font-size="12.5" fill="#4F3926">Docker, systemd, multi-tab SSH, backups, and MCP/CLI</text><text x="28" y="140" class="sans" font-size="12.5" fill="#4F3926">deployments built for autonomous coding agents.</text>
+      <text x="20" y="99" class="sans" font-size="14" fill="#4F3926">Unified self-hosted panel with live telemetry,</text><text x="20" y="118" class="sans" font-size="14" fill="#4F3926">Docker, systemd, multi-tab SSH, backups,</text><text x="20" y="137" class="sans" font-size="14" fill="#4F3926">and MCP/CLI deploys for AI coding agents.</text>
+      <rect x="20.0" y="156" width="64.8" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="52.4" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">Python</text><rect x="91.8" y="156" width="96.0" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="139.8" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">TypeScript</text><rect x="194.8" y="156" width="64.8" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="227.2" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">Docker</text><rect x="266.6" y="156" width="48.0" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="290.6" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">MCP</text>
 
-      <!-- Tech Tags -->
-      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Python</text><rect x="95.4" y="166" width="87.0" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="138.9" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">TypeScript</text><rect x="190.4" y="166" width="59.4" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="220.1" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Docker</text><rect x="257.8" y="166" width="46.0" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="280.8" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">MCP</text><rect x="311.8" y="166" width="46.0" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="334.8" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">SSH</text>
+      <text x="490" y="172" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#1F6BB8">OPEN ↗</text>
 
-      <!-- Arrow indicator -->
-      <g class="mono" font-size="11" fill="#1F6BB8">
-        <text x="552" y="180" text-anchor="end">OPEN ↗</text>
-      </g>
-
-      <rect x="0.75" y="0.75" width="578.5" height="208.5" rx="13.25" fill="none" stroke="#CBB393" stroke-width="1.2"/>
+      <rect x="0.75" y="0.75" width="508.5" height="196.5" rx="11.25" fill="none" stroke="#8C6239" stroke-width="1.1"/>
     </g>
     
 </svg>

@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 210" width="580" height="210" role="img" aria-label="Imperial Archive — KestrelTV">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 198" width="510" height="198" role="img" aria-label="Imperial Archive — KestrelTV">
 <title>Imperial Archive — KestrelTV</title><desc>ANDROID TV MEDIA PLAYER FORK (GPLv3)</desc>
 <defs>
 
-    <clipPath id="acClip"><rect width="580" height="210" rx="14"/></clipPath>
+    <clipPath id="acClip"><rect width="510" height="198" rx="12"/></clipPath>
     <linearGradient id="acBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FBF6EE"/>
       <stop offset="100%" stop-color="#EDE1CF"/>
     </linearGradient>
     <linearGradient id="acTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#A36B2E" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#A36B2E" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#A36B2E" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#A36B2E" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#A36B2E" stop-opacity="0"/>
     </linearGradient>
     
@@ -18,7 +18,7 @@
 
     .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .sans { font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .spin-slow { transform-origin: 488px 104px; animation: spin 26s linear infinite; }
+    .spin-slow { transform-origin: 438px 98px; animation: spin 26s linear infinite; }
     .pulse { animation: pulse 3.2s ease-in-out infinite; }
     .wave { animation: dash 7s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -29,42 +29,33 @@
 </style>
 
     <g clip-path="url(#acClip)">
-      <rect width="580" height="210" fill="url(#acBg)"/>
-      <rect x="0" y="0" width="580" height="2.4" fill="url(#acTop)"/>
+      <rect width="510" height="198" fill="url(#acBg)"/>
+      <rect x="0" y="0" width="510" height="2.6" fill="url(#acTop)"/>
 
-      <!-- Procedural motif on right side -->
       <g opacity="0.92">
       <g>
-        <rect x="424" y="64" width="126" height="72" rx="6" fill="none" stroke="#A36B2E" stroke-width="1.2" opacity="0.7"/>
-        <rect x="434" y="74" width="106" height="52" rx="3" fill="#A36B2E" fill-opacity="0.06"/>
-        <polygon points="480,90 480,110 498,100" fill="#A36B2E" class="pulse"/>
-        <line x1="434" y1="146" x2="540" y2="146" stroke="#8C6239" stroke-width="2" stroke-linecap="round"/>
-        <line x1="434" y1="146" x2="460" y2="146" stroke="#A36B2E" stroke-width="2.4" stroke-linecap="round">
-          <animate attributeName="x2" values="438;538;438" dur="7.5s" repeatCount="indefinite"/>
+        <rect x="382" y="64" width="108" height="62" rx="6" fill="none" stroke="#A36B2E" stroke-width="1.3" opacity="0.75"/>
+        <rect x="390" y="72" width="92" height="46" rx="3" fill="#A36B2E" fill-opacity="0.06"/>
+        <polygon points="430,85 430,105 446,95" fill="#A36B2E" class="pulse"/>
+        <line x1="390" y1="136" x2="482" y2="136" stroke="#8C6239" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="390" y1="136" x2="420" y2="136" stroke="#A36B2E" stroke-width="2.6" stroke-linecap="round">
+          <animate attributeName="x2" values="394;480;394" dur="7.5s" repeatCount="indefinite"/>
         </line>
       </g>
     </g>
 
-      <!-- Archive Header -->
-      <text x="28" y="31" class="mono" font-size="9.5" letter-spacing="2.2" fill="#A36B2E">ARCHIVE 02 // MEDIA ENGINE</text>
-      <rect x="510.8" y="18" width="45.2" height="20" rx="4" fill="#A36B2E" fill-opacity="0.14" stroke="#A36B2E" stroke-width="0.9" stroke-opacity="0.65"/><text x="533.4" y="31.5" text-anchor="middle" class="mono" font-size="9" letter-spacing="1.2" fill="#A36B2E">FORK</text>
+      <text x="20" y="28" class="mono" font-size="11" font-weight="600" letter-spacing="1.6" fill="#A36B2E">ARCHIVE 02 // MEDIA ENGINE</text>
+      <rect x="442.8" y="14" width="49.2" height="22" rx="4" fill="#A36B2E" fill-opacity="0.14" stroke="#A36B2E" stroke-width="0.9" stroke-opacity="0.72"/><text x="467.4" y="29" text-anchor="middle" class="mono" font-size="10.2" font-weight="600" letter-spacing="1.0" fill="#A36B2E">FORK</text>
 
-      <!-- Title -->
-      <text x="28" y="64" class="sans" font-size="25" font-weight="700" letter-spacing="0.8" fill="#1F1610">KestrelTV</text>
-      <text x="28" y="82" class="mono" font-size="10.2" letter-spacing="1.4" fill="#6B5139">ANDROID TV MEDIA PLAYER FORK (GPLv3)</text>
+      <text x="20" y="58" class="sans" font-size="27" font-weight="700" letter-spacing="0.4" fill="#1F1610">KestrelTV</text>
+      <text x="20" y="76" class="mono" font-size="11" letter-spacing="1.0" fill="#6B5139">ANDROID TV MEDIA PLAYER FORK (GPLv3)</text>
 
-      <!-- Description -->
-      <text x="28" y="104" class="sans" font-size="12.5" fill="#4F3926">Performance-focused Android TV fork of Nuvio TV.</text><text x="28" y="122" class="sans" font-size="12.5" fill="#4F3926">Hardened Media3 playback, stripped startup stalls,</text><text x="28" y="140" class="sans" font-size="12.5" fill="#4F3926">integrated updater, tuned for low-RAM Smart TVs.</text>
+      <text x="20" y="99" class="sans" font-size="14" fill="#4F3926">Performance-focused Android TV fork of</text><text x="20" y="118" class="sans" font-size="14" fill="#4F3926">Nuvio TV. Hardened Media3 playback, fast</text><text x="20" y="137" class="sans" font-size="14" fill="#4F3926">startup, built-in updater, low-RAM ready.</text>
+      <rect x="20.0" y="156" width="64.8" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="52.4" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">Kotlin</text><rect x="91.8" y="156" width="72.6" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="128.1" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">Compose</text><rect x="171.4" y="156" width="64.8" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="203.8" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">Media3</text><rect x="243.2" y="156" width="48.0" height="24" rx="4" fill="#F0E4D2" stroke="#8C6239" stroke-width="0.8"/><text x="267.2" y="172" text-anchor="middle" class="mono" font-size="11" fill="#4F3926">TV</text>
 
-      <!-- Tech Tags -->
-      <rect x="28.0" y="166" width="59.4" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="57.7" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Kotlin</text><rect x="95.4" y="166" width="66.3" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="128.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Compose</text><rect x="169.7" y="166" width="59.4" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="199.4" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Media3</text><rect x="237.1" y="166" width="87.0" height="21" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.9"/><text x="280.6" y="180" text-anchor="middle" class="mono" font-size="9.5" fill="#4F3926">Android TV</text>
+      <text x="490" y="172" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#A36B2E">OPEN ↗</text>
 
-      <!-- Arrow indicator -->
-      <g class="mono" font-size="11" fill="#A36B2E">
-        <text x="552" y="180" text-anchor="end">OPEN ↗</text>
-      </g>
-
-      <rect x="0.75" y="0.75" width="578.5" height="208.5" rx="13.25" fill="none" stroke="#CBB393" stroke-width="1.2"/>
+      <rect x="0.75" y="0.75" width="508.5" height="196.5" rx="11.25" fill="none" stroke="#8C6239" stroke-width="1.1"/>
     </g>
     
 </svg>

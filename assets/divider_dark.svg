@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="img" aria-label="Arrakis section divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 18" width="1040" height="18" role="img" aria-label="Arrakis section divider">
 <title>Arrakis section divider</title>
 <defs>
 
@@ -16,9 +16,9 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
-    <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divLine)" stroke-width="1"/>
-    <polygon class="glint" points="600,8 607,14 600,20 593,14" fill="#0F0B08" stroke="#539EEB" stroke-width="1.2"/>
-    <circle cx="578" cy="14" r="1.6" fill="#C99457"/>
-    <circle cx="622" cy="14" r="1.6" fill="#C99457"/>
+    <line x1="16" y1="9" x2="1024" y2="9" stroke="url(#divLine)" stroke-width="1"/>
+    <polygon class="glint" points="520,3 526,9 520,15 514,9" fill="#0F0B08" stroke="#539EEB" stroke-width="1.2"/>
+    <circle cx="498" cy="9" r="1.8" fill="#C99457"/>
+    <circle cx="542" cy="9" r="1.8" fill="#C99457"/>
     
 </svg>
