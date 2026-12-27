@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 108" width="580" height="108" role="img" aria-label="clean-metadata-ai-watermarks">
+<title>clean-metadata-ai-watermarks</title><desc>Dockerized Telegram bot that re-encodes media &amp; verifies metadata removal.</desc>
+<defs>
+
+    <clipPath id="mcClip"><rect width="580" height="108" rx="12"/></clipPath>
+    <linearGradient id="mcBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FBF6EE"/>
+      <stop offset="100%" stop-color="#EDE1CF"/>
+    </linearGradient>
+    
+</defs>
+<style>
+.mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; } .sans { font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <g clip-path="url(#mcClip)">
+      <rect width="580" height="108" fill="url(#mcBg)"/>
+      <rect x="0" y="0" width="3.5" height="108" fill="#A36B2E" opacity="0.88"/>
+      <text x="24" y="25" class="mono" font-size="9" letter-spacing="1.8" fill="#A36B2E">UTILITY 05 // PRIVACY SANITIZER</text>
+      <text x="24" y="45" class="sans" font-size="15.5" font-weight="700" fill="#1F1610">clean-metadata-ai-watermarks</text>
+      <text x="24" y="62" class="sans" font-size="11.5" fill="#5C4430">Dockerized Telegram bot that re-encodes media &amp; verifies metadata removal.</text>
+      <rect x="24.0" y="72" width="55.0" height="19" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.8"/><text x="51.5" y="84.5" text-anchor="middle" class="mono" font-size="9" fill="#5C4430">Python</text><rect x="86.0" y="72" width="55.0" height="19" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.8"/><text x="113.5" y="84.5" text-anchor="middle" class="mono" font-size="9" fill="#5C4430">Docker</text><rect x="148.0" y="72" width="61.5" height="19" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.8"/><text x="178.8" y="84.5" text-anchor="middle" class="mono" font-size="9" fill="#5C4430">FFprobe</text><rect x="216.5" y="72" width="68.0" height="19" rx="4" fill="#F0E4D2" stroke="#CBB393" stroke-width="0.8"/><text x="250.5" y="84.5" text-anchor="middle" class="mono" font-size="9" fill="#5C4430">ExifTool</text>
+      <text x="558" y="84.5" text-anchor="end" class="mono" font-size="10" fill="#A36B2E">ARCHIVE ↗</text>
+      <rect x="0.75" y="0.75" width="578.5" height="106.5" rx="11.25" fill="none" stroke="#CBB393" stroke-width="1"/>
+    </g>
+    
+</svg>

@@ -1,0 +1,45 @@
+name: Update Arrakis Profile Telemetry
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-arrakis.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate static & dynamic Arrakis SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/generate_static.py
+          python scripts/generate_dynamic.py --user Assareth
+
+      - name: Commit updated assets if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ data/stats.json
+          if git diff --cached --quiet; then
+            echo "No telemetry changes detected."
+          else
+            git commit -m "chore(telemetry): refresh spice harvest & shai-hulud graph"
+            git push
+          fi

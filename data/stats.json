@@ -1,0 +1,45 @@
+{
+  "login": "Assareth",
+  "updated_at": "2026-12-27 22:49 UTC",
+  "public_repos_total": 6,
+  "public_repos_original": 4,
+  "public_repos_forks": 2,
+  "public_stars": 6,
+  "public_forks_received": 0,
+  "followers": 2,
+  "total_contributions": 64,
+  "public_commits": 52,
+  "public_prs": 0,
+  "public_issues": 0,
+  "active_days": 13,
+  "longest_streak": 2,
+  "peak_day_count": 28,
+  "peak_day_date": "2026-09-09",
+  "top_langs_original": [
+    {
+      "name": "Python",
+      "bytes": 1139601,
+      "pct": 64.2
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 327981,
+      "pct": 18.5
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 217197,
+      "pct": 12.2
+    },
+    {
+      "name": "Shell",
+      "bytes": 41773,
+      "pct": 2.4
+    },
+    {
+      "name": "HTML",
+      "bytes": 27165,
+      "pct": 1.5
+    }
+  ]
+}

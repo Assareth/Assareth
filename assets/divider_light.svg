@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="1200" height="28" role="img" aria-label="Arrakis section divider">
+<title>Arrakis section divider</title>
+<defs>
+
+    <linearGradient id="divLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CBB393" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#8C6239" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#A36B2E" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#8C6239" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#CBB393" stop-opacity="0"/>
+    </linearGradient>
+    
+</defs>
+<style>
+.glint { animation: glint 6s ease-in-out infinite; } @keyframes glint { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <line x1="20" y1="14" x2="1180" y2="14" stroke="url(#divLine)" stroke-width="1"/>
+    <polygon class="glint" points="600,8 607,14 600,20 593,14" fill="#F6EFE4" stroke="#1F6BB8" stroke-width="1.2"/>
+    <circle cx="578" cy="14" r="1.6" fill="#A36B2E"/>
+    <circle cx="622" cy="14" r="1.6" fill="#A36B2E"/>
+    
+</svg>

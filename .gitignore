@@ -1,0 +1,11 @@
+# Local snapshot cache (never commit raw API dumps)
+data/github_snapshot.json
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

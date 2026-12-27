@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 238" width="1200" height="238" role="img" aria-label="Spice Harvest — Live GitHub Telemetry">
+<title>Spice Harvest — Live GitHub Telemetry</title><desc>Live public GitHub metrics styled as an Imperial Spice Harvest readout.</desc>
+<defs>
+
+    <clipPath id="shClip"><rect width="1200" height="238" rx="16"/></clipPath>
+    <clipPath id="barClip"><rect x="44" y="168" width="1112" height="12" rx="6"/></clipPath>
+    <linearGradient id="shBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF6EE"/>
+      <stop offset="100%" stop-color="#EDE1CF"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1F6BB8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#1F6BB8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1F6BB8" stop-opacity="0"/>
+    </linearGradient>
+    
+</defs>
+<style>
+
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .sweep { animation: sweep 8s linear infinite; }
+    @keyframes sweep { from { transform: translateX(-280px); } to { transform: translateX(1480px); } }
+    
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+    <g clip-path="url(#shClip)">
+      <rect width="1200" height="238" fill="url(#shBg)"/>
+      <rect class="sweep" x="0" y="0" width="240" height="238" fill="url(#sweep)"/>
+
+      <!-- Header -->
+      <rect width="1200" height="34" fill="#F0E4D2"/>
+      <line x1="0" y1="34" x2="1200" y2="34" stroke="#CBB393" stroke-width="1"/>
+      <g class="mono" font-size="10" letter-spacing="2.2">
+        <circle cx="24" cy="17" r="3.2" fill="#A36B2E"/>
+        <text x="38" y="20.5" fill="#5C4430">SPICE_HARVEST // LIVE PUBLIC TELEMETRY</text>
+        <text x="1176" y="20.5" text-anchor="end" fill="#8F7358">SYNC: 2026-12-27 22:49 UTC</text>
+      </g>
+
+      <!-- 5 Metric Columns -->
+      <g><text x="145.6" y="66" text-anchor="middle" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">SPICE HARVESTED</text><text x="145.6" y="106" text-anchor="middle" class="sans" font-size="34" font-weight="700" fill="#6E441F">64</text><text x="145.6" y="124" text-anchor="middle" class="mono" font-size="9.5" fill="#5C4430">contributions / 12m</text></g><line x1="259.2" y1="54" x2="259.2" y2="128" stroke="#CBB393" stroke-width="1" stroke-dasharray="3 4"/><g><text x="372.8" y="66" text-anchor="middle" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">COMMIT SIGNALS</text><text x="372.8" y="106" text-anchor="middle" class="sans" font-size="34" font-weight="700" fill="#1F6BB8">52</text><text x="372.8" y="124" text-anchor="middle" class="mono" font-size="9.5" fill="#5C4430">public commits</text></g><line x1="486.4" y1="54" x2="486.4" y2="128" stroke="#CBB393" stroke-width="1" stroke-dasharray="3 4"/><g><text x="600.0" y="66" text-anchor="middle" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">ARCHIVE VAULTS</text><text x="600.0" y="106" text-anchor="middle" class="sans" font-size="34" font-weight="700" fill="#1F1610">6</text><text x="600.0" y="124" text-anchor="middle" class="mono" font-size="9.5" fill="#5C4430">4 orig · 2 fork</text></g><line x1="713.6" y1="54" x2="713.6" y2="128" stroke="#CBB393" stroke-width="1" stroke-dasharray="3 4"/><g><text x="827.2" y="66" text-anchor="middle" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">IMPERIAL STARS</text><text x="827.2" y="106" text-anchor="middle" class="sans" font-size="34" font-weight="700" fill="#A36B2E">6</text><text x="827.2" y="124" text-anchor="middle" class="mono" font-size="9.5" fill="#5C4430">across public repos</text></g><line x1="940.8" y1="54" x2="940.8" y2="128" stroke="#CBB393" stroke-width="1" stroke-dasharray="3 4"/><g><text x="1054.4" y="66" text-anchor="middle" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">ACTIVE SOLS</text><text x="1054.4" y="106" text-anchor="middle" class="sans" font-size="34" font-weight="700" fill="#1F6BB8">13</text><text x="1054.4" y="124" text-anchor="middle" class="mono" font-size="9.5" fill="#5C4430">peak 28 in 1 day</text></g>
+
+      <line x1="44" y1="142" x2="1156" y2="142" stroke="#CBB393" stroke-width="0.9"/>
+
+      <!-- Language bar -->
+      <text x="44" y="159" class="mono" font-size="9.2" letter-spacing="1.8" fill="#8F7358">ORIGINAL PUBLIC REPOSITORIES // LANGUAGE DISTRIBUTION</text>
+      <text x="1156" y="159" text-anchor="end" class="mono" font-size="9.2" letter-spacing="1.2" fill="#8F7358">+ FORKED ANDROID ENGINES: KOTLIN · JAVA · C/C++</text>
+      <rect x="44" y="168" width="1112" height="12" rx="6" fill="#EAE0D1"/>
+      <g clip-path="url(#barClip)"><rect x="44.0" y="168" width="0" height="12" fill="#1F6BB8"><animate attributeName="width" from="0" to="722.6" dur="1.0s" begin="0.25s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></rect><rect x="766.6" y="168" width="0" height="12" fill="#A36B2E"><animate attributeName="width" from="0" to="208.2" dur="1.0s" begin="0.35s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></rect><rect x="974.8" y="168" width="0" height="12" fill="#A36B2E"><animate attributeName="width" from="0" to="137.3" dur="1.0s" begin="0.45s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></rect><rect x="1112.1" y="168" width="0" height="12" fill="#5C4430"><animate attributeName="width" from="0" to="27.0" dur="1.0s" begin="0.55s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></rect><rect x="1139.1" y="168" width="0" height="12" fill="#6E441F"><animate attributeName="width" from="0" to="16.9" dur="1.0s" begin="0.65s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/></rect></g>
+      <g><rect x="44" y="196" width="8" height="8" rx="2" fill="#1F6BB8"/><text x="58" y="203.5" class="mono" font-size="10" fill="#5C4430">Python · 64.2%</text></g><g><rect x="209" y="196" width="8" height="8" rx="2" fill="#A36B2E"/><text x="223" y="203.5" class="mono" font-size="10" fill="#5C4430">TypeScript · 18.5%</text></g><g><rect x="374" y="196" width="8" height="8" rx="2" fill="#A36B2E"/><text x="388" y="203.5" class="mono" font-size="10" fill="#5C4430">JavaScript · 12.2%</text></g><g><rect x="539" y="196" width="8" height="8" rx="2" fill="#5C4430"/><text x="553" y="203.5" class="mono" font-size="10" fill="#5C4430">Shell · 2.4%</text></g><g><rect x="704" y="196" width="8" height="8" rx="2" fill="#6E441F"/><text x="718" y="203.5" class="mono" font-size="10" fill="#5C4430">HTML · 1.5%</text></g>
+
+      <rect x="0.75" y="0.75" width="1198.5" height="236.5" rx="15.25" fill="none" stroke="#8C6239" stroke-width="1.2" stroke-opacity="0.72"/>
+    </g>
+    
+</svg>
