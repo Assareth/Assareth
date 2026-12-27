@@ -1,7 +1,7 @@
 """Generate calm, high-legibility static procedural Arrakis SVGs (dark + light).
 
-Designed for near-1:1 rendering inside GitHub's ~846px README column:
-minimal text, large crisp typography, high contrast, zero clutter.
+Project archive cards (OpsDeck, KestrelTV) are now generated in generate_dynamic.py
+so their live star counters update automatically via GitHub Actions.
 Uses Python 3 standard library only. All animations are pure CSS/SMIL (no JS).
 """
 
@@ -19,6 +19,7 @@ ASSETS = ROOT / "assets"
 
 # ---------------------------------------------------------------------------
 # 1. Cinematic Banner — Monolith of Arrakis (960 x 250)
+#    Features deeper horizon glow & 2-layer parallax spice particles
 # ---------------------------------------------------------------------------
 def build_banner(t: Theme) -> str:
     w, h = 960, 250
@@ -45,25 +46,32 @@ def build_banner(t: Theme) -> str:
     d3 = dune_path(212, 14, 0.36, 4.1, 6, 0.72, 2.4)
     d4 = dune_path(234, 10, 0.46, 1.4, 4, 0.95, 3.0)
 
-    particles = []
-    for i in range(26):
-        y = rng.uniform(28, 232)
-        x0 = rng.uniform(-40, w - 20)
-        r = rng.uniform(1.0, 2.3)
-        dur = rng.uniform(11.0, 22.0)
-        delay = -rng.uniform(0, dur)
-        is_blue = i in (5, 14, 23)
-        color = t.fremen_glow if is_blue else (t.spice_bright if i % 3 == 0 else t.sun_core)
-        op = rng.uniform(0.35, 0.8) if is_blue else rng.uniform(0.2, 0.55)
-        dy = rng.uniform(-10, 8)
-        particles.append(
-            f'<circle cx="{x0:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{color}" opacity="{op:.2f}">'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'from="-70 0" to="130 {dy:.1f}" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;{op:.2f};{op:.2f};0" '
-            f'keyTimes="0;0.18;0.82;1" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
-            f"</circle>"
-        )
+    def make_particles(count: int, r_lo: float, r_hi: float, dur_lo: float, dur_hi: float, op_lo: float, op_hi: float, blue_indices: tuple[int, ...] = ()) -> list[str]:
+        els = []
+        for i in range(count):
+            y = rng.uniform(26, 234)
+            x0 = rng.uniform(-40, w - 20)
+            r = rng.uniform(r_lo, r_hi)
+            dur = rng.uniform(dur_lo, dur_hi)
+            delay = -rng.uniform(0, dur)
+            is_blue = i in blue_indices
+            color = t.fremen_glow if is_blue else (t.spice_bright if i % 3 == 0 else t.sun_core)
+            op = rng.uniform(max(0.45, op_lo), op_hi) if is_blue else rng.uniform(op_lo, op_hi)
+            dy = rng.uniform(-10, 8)
+            els.append(
+                f'<circle cx="{x0:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="{color}" opacity="{op:.2f}">'
+                f'<animateTransform attributeName="transform" type="translate" '
+                f'from="-70 0" to="145 {dy:.1f}" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;{op:.2f};{op:.2f};0" '
+                f'keyTimes="0;0.18;0.82;1" dur="{dur:.1f}s" begin="{delay:.1f}s" repeatCount="indefinite"/>'
+                f"</circle>"
+            )
+        return els
+
+    # Far layer (slow, small, behind dune 3)
+    particles_far = make_particles(16, 0.8, 1.4, 18.0, 28.0, 0.16, 0.38)
+    # Near layer (faster, slightly larger, in front of dune 4 with 3 Ibad-blue glints)
+    particles_near = make_particles(16, 1.3, 2.5, 8.0, 14.0, 0.36, 0.80, blue_indices=(3, 9, 14))
 
     word_paths, total_w, left_x = assareth_wordmark_paths(cx=cx, cy=106.0, letter_h=62.0, letter_w=46.0, gap=22.0)
     wordmark_els = []
@@ -88,10 +96,15 @@ def build_banner(t: Theme) -> str:
       <stop offset="100%" stop-color="{t.sun_halo}" stop-opacity="0.65"/>
     </linearGradient>
     <radialGradient id="sunHalo" cx="50%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="{t.sun_mid}" stop-opacity="0.46"/>
-      <stop offset="44%" stop-color="{t.sun_halo}" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="{t.sun_mid}" stop-opacity="0.48"/>
+      <stop offset="44%" stop-color="{t.sun_halo}" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="{t.bg}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="horizonGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t.sun_mid}" stop-opacity="0"/>
+      <stop offset="52%" stop-color="{t.sun_mid}" stop-opacity="{0.26 if t.name == 'dark' else 0.22}"/>
+      <stop offset="100%" stop-color="{t.spice}" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="sunDisc" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{t.sun_core}"/>
       <stop offset="55%" stop-color="{t.sun_mid}"/>
@@ -102,7 +115,7 @@ def build_banner(t: Theme) -> str:
       <stop offset="100%" stop-color="{t.spice_bright if t.name == 'dark' else t.spice_deep}"/>
     </linearGradient>
     <linearGradient id="duneHaze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{t.sun_mid}" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="{t.sun_mid}" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="{t.bg}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
@@ -182,16 +195,25 @@ def build_banner(t: Theme) -> str:
       {ornithopter}
 
       <g class="dune-drift-1"><path d="{d1}" fill="{t.dune_1}"/></g>
+      <!-- Atmospheric horizon glow behind mid dune -->
+      <rect x="0" y="128" width="{w}" height="82" fill="url(#horizonGlow)">
+        <animate attributeName="opacity" values="0.72;1;0.72" dur="10s" repeatCount="indefinite"/>
+      </rect>
       <rect x="0" y="148" width="{w}" height="102" fill="url(#duneHaze)"/>
       <g class="dune-drift-2">
         <path d="{d2}" fill="{t.dune_2}"/>
         <path class="worm-ripple" d="M 290 194 Q 330 186 370 194 Q 330 191 290 194 Z" fill="{t.spice_bright}" opacity="0.34"/>
       </g>
+
+      <!-- Far parallax spice dust -->
+      <g>{"".join(particles_far)}</g>
+
       <path d="{d3}" fill="{t.dune_3}"/>
       <path d="{d3}" fill="none" stroke="{t.spice}" stroke-width="0.9" stroke-opacity="0.32"/>
       <path d="{d4}" fill="{t.dune_4}"/>
 
-      <g>{"".join(particles)}</g>
+      <!-- Near parallax spice particles -->
+      <g>{"".join(particles_near)}</g>
 
       <rect x="{left_x - 30:.1f}" y="66" width="{total_w + 60:.1f}" height="82" rx="8" fill="{t.bg}" opacity="{0.40 if t.name == 'dark' else 0.14}" filter="url(#softGlow)"/>
 
@@ -222,7 +244,7 @@ def build_banner(t: Theme) -> str:
         w, h,
         "ASSARETH — Engineering the Unknown",
         defs, style, body,
-        "Animated Arrakis desert horizon with setting sun, orbital rings, parallax dunes, spice particles, and the geometric ASSARETH wordmark.",
+        "Animated Arrakis desert horizon with setting sun, horizon glow, orbital rings, parallax dunes, 2-layer spice particles, and the geometric ASSARETH wordmark.",
     )
 
 
@@ -424,133 +446,7 @@ def build_fremen_mentat(t: Theme) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 3. Featured Project Cards (460 x 184) — ONLY OpsDeck & KestrelTV
-# ---------------------------------------------------------------------------
-def _archive_card_base(
-    t: Theme,
-    code: str,
-    title: str,
-    desc_lines: list[str],
-    tags: list[str],
-    accent: str,
-    motif_svg: str,
-) -> str:
-    w, h = 460, 184
-
-    tag_els = []
-    tx = 22
-    for tag in tags:
-        tw = max(56, len(tag) * 8.2 + 20)
-        tag_els.append(
-            f'<rect x="{tx:.1f}" y="140" width="{tw:.1f}" height="26" rx="5" '
-            f'fill="{t.surface_alt}" stroke="{t.border_strong}" stroke-width="0.9"/>'
-            f'<text x="{tx + tw / 2:.1f}" y="157.5" text-anchor="middle" class="mono" '
-            f'font-size="12" fill="{t.text_muted}">{xml_esc(tag)}</text>'
-        )
-        tx += tw + 8
-
-    desc_els = [
-        f'<text x="22" y="{94 + i * 21}" class="sans" font-size="15" fill="{t.text_muted}">{xml_esc(line)}</text>'
-        for i, line in enumerate(desc_lines)
-    ]
-
-    defs = f"""
-    <clipPath id="acClip"><rect width="{w}" height="{h}" rx="12"/></clipPath>
-    <linearGradient id="acBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{t.surface}"/>
-      <stop offset="100%" stop-color="{t.bg_deep}"/>
-    </linearGradient>
-    <linearGradient id="acTop" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.95"/>
-      <stop offset="60%" stop-color="{accent}" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
-    </linearGradient>
-    """
-
-    style = f"""
-    .mono {{ font-family: {MONO_FONT}; }}
-    .sans {{ font-family: {SANS_FONT}; }}
-    .spin-slow {{ transform-origin: 396px 88px; animation: spin 26s linear infinite; }}
-    .pulse {{ animation: pulse 3.2s ease-in-out infinite; }}
-    .wave {{ animation: dash 7s linear infinite; }}
-    @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
-    @keyframes pulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
-    @keyframes dash {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: -120; }} }}
-    """
-
-    body = f"""
-    <g clip-path="url(#acClip)">
-      <rect width="{w}" height="{h}" fill="url(#acBg)"/>
-      <rect x="0" y="0" width="{w}" height="2.8" fill="url(#acTop)"/>
-
-      <g opacity="0.92">{motif_svg}</g>
-
-      <text x="22" y="32" class="mono" font-size="12" font-weight="600" letter-spacing="1.8" fill="{accent}">{xml_esc(code)}</text>
-      <text x="22" y="64" class="sans" font-size="28" font-weight="700" letter-spacing="0.4" fill="{t.text}">{xml_esc(title)}</text>
-
-      {"".join(desc_els)}
-      {"".join(tag_els)}
-
-      <text x="{w - 22}" y="157.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="{accent}">OPEN ↗</text>
-
-      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="11.25" fill="none" stroke="{t.border_strong}" stroke-width="1.1"/>
-    </g>
-    """
-    return svg_wrap(w, h, f"Featured Project — {title}", defs, style, body, " ".join(desc_lines))
-
-
-def build_archive_cards(t: Theme) -> dict[str, str]:
-    ops_motif = f"""
-      <g>
-        <circle class="spin-slow" cx="396" cy="88" r="38" fill="none" stroke="{t.fremen}" stroke-width="1" stroke-dasharray="6 8" opacity="0.48"/>
-        <circle cx="396" cy="88" r="24" fill="none" stroke="{t.border_strong}" stroke-width="0.9" opacity="0.6"/>
-        <circle class="pulse" cx="396" cy="88" r="5.5" fill="{t.fremen}"/>
-        <path class="wave" d="M 350 88 L 368 88 L 376 72 L 385 104 L 395 66 L 405 100 L 414 80 L 420 88 L 442 88"
-              fill="none" stroke="{t.fremen_glow if t.name == 'dark' else t.fremen}" stroke-width="1.8" stroke-dasharray="8 4" stroke-linecap="round"/>
-      </g>
-    """
-    ktv_accent = t.spice_bright if t.name == "dark" else t.spice
-    ktv_motif = f"""
-      <g>
-        <rect x="350" y="56" width="92" height="54" rx="6" fill="none" stroke="{t.spice}" stroke-width="1.3" opacity="0.78"/>
-        <rect x="357" y="63" width="78" height="40" rx="3" fill="{t.spice}" fill-opacity="0.06"/>
-        <polygon points="390,74 390,92 405,83" fill="{ktv_accent}" class="pulse"/>
-        <line x1="357" y1="120" x2="435" y2="120" stroke="{t.border_strong}" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="357" y1="120" x2="386" y2="120" stroke="{ktv_accent}" stroke-width="2.6" stroke-linecap="round">
-          <animate attributeName="x2" values="362;433;362" dur="7.5s" repeatCount="indefinite"/>
-        </line>
-      </g>
-    """
-    return {
-        "opsdeck": _archive_card_base(
-            t,
-            "ARCHIVE 01",
-            "OpsDeck",
-            [
-                "Self-hosted Linux control panel &",
-                "AI agent deploy hub (Docker, SSH, MCP).",
-            ],
-            ["Python", "TypeScript", "Docker"],
-            t.fremen,
-            ops_motif,
-        ),
-        "kestreltv": _archive_card_base(
-            t,
-            "ARCHIVE 02",
-            "KestrelTV",
-            [
-                "Performance-focused Android TV fork",
-                "of Nuvio TV hardened for Media3.",
-            ],
-            ["Kotlin", "Compose", "Media3"],
-            ktv_accent,
-            ktv_motif,
-        ),
-    }
-
-
-# ---------------------------------------------------------------------------
-# 4. Minimal Footer (900 x 54)
+# 3. Minimal Footer (900 x 54)
 # ---------------------------------------------------------------------------
 def build_footer(t: Theme) -> str:
     w, h = 900, 54
@@ -585,8 +481,6 @@ def main() -> None:
     for t in THEMES:
         (ASSETS / f"banner_{t.name}.svg").write_text(build_banner(t), encoding="utf-8")
         (ASSETS / f"fremen_portrait_{t.name}.svg").write_text(build_fremen_mentat(t), encoding="utf-8")
-        for key, svg in build_archive_cards(t).items():
-            (ASSETS / f"archive_{key}_{t.name}.svg").write_text(svg, encoding="utf-8")
         (ASSETS / f"footer_{t.name}.svg").write_text(build_footer(t), encoding="utf-8")
     print(f"Generated calm static Arrakis SVGs in {ASSETS}")
 

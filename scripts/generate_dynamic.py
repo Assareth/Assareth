@@ -2,8 +2,10 @@
 
 Produces:
   - data/stats.json
+  - assets/archive_opsdeck_{dark,light}.svg      (with live star counter)
+  - assets/archive_kestreltv_{dark,light}.svg    (with live star counter)
   - assets/spice_harvest_{dark,light}.svg
-  - assets/shai_hulud_{dark,light}.svg
+  - assets/shai_hulud_{dark,light}.svg           (head-first with sand wake)
 """
 
 from __future__ import annotations
@@ -96,6 +98,7 @@ def summarize(raw: dict) -> dict:
 
     total_stars = sum(r["stargazerCount"] for r in repos)
     total_forks_received = sum(r["forkCount"] for r in repos)
+    repo_stars = {r["name"].lower(): r["stargazerCount"] for r in repos}
 
     lang_bytes: dict[str, int] = {}
     for r in own_repos:
@@ -134,6 +137,7 @@ def summarize(raw: dict) -> dict:
         "public_repos_forks": len(fork_repos),
         "public_stars": total_stars,
         "public_forks_received": total_forks_received,
+        "repo_stars": repo_stars,
         "followers": user["followers"]["totalCount"],
         "total_contributions": cal["totalContributions"],
         "public_commits": cc["totalCommitContributions"],
@@ -149,7 +153,138 @@ def summarize(raw: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 1. Spice Harvest KPI Card (900 x 176 — calm, bold, ultra-legible)
+# 1. Featured Project Cards (460 x 184) — Live Auto-Updated Star Counters
+# ---------------------------------------------------------------------------
+def _archive_card_base(
+    t: Theme,
+    code: str,
+    title: str,
+    desc_lines: list[str],
+    tags: list[str],
+    accent: str,
+    motif_svg: str,
+    stars: int,
+) -> str:
+    w, h = 460, 184
+    star_color = t.spice_bright if t.name == "dark" else t.spice_deep
+
+    tag_els = []
+    tx = 22
+    for tag in tags:
+        tw = max(56, len(tag) * 8.2 + 20)
+        tag_els.append(
+            f'<rect x="{tx:.1f}" y="140" width="{tw:.1f}" height="26" rx="5" '
+            f'fill="{t.surface_alt}" stroke="{t.border_strong}" stroke-width="0.9"/>'
+            f'<text x="{tx + tw / 2:.1f}" y="157.5" text-anchor="middle" class="mono" '
+            f'font-size="12" fill="{t.text_muted}">{xml_esc(tag)}</text>'
+        )
+        tx += tw + 8
+
+    desc_els = [
+        f'<text x="22" y="{94 + i * 21}" class="sans" font-size="15" fill="{t.text_muted}">{xml_esc(line)}</text>'
+        for i, line in enumerate(desc_lines)
+    ]
+
+    defs = f"""
+    <clipPath id="acClip"><rect width="{w}" height="{h}" rx="12"/></clipPath>
+    <linearGradient id="acBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{t.surface}"/>
+      <stop offset="100%" stop-color="{t.bg_deep}"/>
+    </linearGradient>
+    <linearGradient id="acTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="{accent}" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+    """
+
+    style = f"""
+    .mono {{ font-family: {MONO_FONT}; }}
+    .sans {{ font-family: {SANS_FONT}; }}
+    .spin-slow {{ transform-origin: 396px 88px; animation: spin 26s linear infinite; }}
+    .pulse {{ animation: pulse 3.2s ease-in-out infinite; }}
+    .wave {{ animation: dash 7s linear infinite; }}
+    @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
+    @keyframes dash {{ from {{ stroke-dashoffset: 0; }} to {{ stroke-dashoffset: -120; }} }}
+    """
+
+    body = f"""
+    <g clip-path="url(#acClip)">
+      <rect width="{w}" height="{h}" fill="url(#acBg)"/>
+      <rect x="0" y="0" width="{w}" height="2.8" fill="url(#acTop)"/>
+
+      <g opacity="0.92">{motif_svg}</g>
+
+      <text x="22" y="32" class="mono" font-size="12" font-weight="600" letter-spacing="1.8" fill="{accent}">{xml_esc(code)}</text>
+      <text x="{w - 22}" y="32" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="{star_color}">&#9733; {stars}</text>
+      <text x="22" y="64" class="sans" font-size="28" font-weight="700" letter-spacing="0.4" fill="{t.text}">{xml_esc(title)}</text>
+
+      {"".join(desc_els)}
+      {"".join(tag_els)}
+
+      <text x="{w - 22}" y="157.5" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="{accent}">OPEN ↗</text>
+
+      <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="11.25" fill="none" stroke="{t.border_strong}" stroke-width="1.1"/>
+    </g>
+    """
+    return svg_wrap(w, h, f"Featured Project — {title}", defs, style, body, " ".join(desc_lines))
+
+
+def build_archive_cards(t: Theme, repo_stars: dict[str, int]) -> dict[str, str]:
+    ops_motif = f"""
+      <g>
+        <circle class="spin-slow" cx="396" cy="88" r="38" fill="none" stroke="{t.fremen}" stroke-width="1" stroke-dasharray="6 8" opacity="0.48"/>
+        <circle cx="396" cy="88" r="24" fill="none" stroke="{t.border_strong}" stroke-width="0.9" opacity="0.6"/>
+        <circle class="pulse" cx="396" cy="88" r="5.5" fill="{t.fremen}"/>
+        <path class="wave" d="M 350 88 L 368 88 L 376 72 L 385 104 L 395 66 L 405 100 L 414 80 L 420 88 L 442 88"
+              fill="none" stroke="{t.fremen_glow if t.name == 'dark' else t.fremen}" stroke-width="1.8" stroke-dasharray="8 4" stroke-linecap="round"/>
+      </g>
+    """
+    ktv_accent = t.spice_bright if t.name == "dark" else t.spice
+    ktv_motif = f"""
+      <g>
+        <rect x="350" y="56" width="92" height="54" rx="6" fill="none" stroke="{t.spice}" stroke-width="1.3" opacity="0.78"/>
+        <rect x="357" y="63" width="78" height="40" rx="3" fill="{t.spice}" fill-opacity="0.06"/>
+        <polygon points="390,74 390,92 405,83" fill="{ktv_accent}" class="pulse"/>
+        <line x1="357" y1="120" x2="435" y2="120" stroke="{t.border_strong}" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="357" y1="120" x2="386" y2="120" stroke="{ktv_accent}" stroke-width="2.6" stroke-linecap="round">
+          <animate attributeName="x2" values="362;433;362" dur="7.5s" repeatCount="indefinite"/>
+        </line>
+      </g>
+    """
+    return {
+        "opsdeck": _archive_card_base(
+            t,
+            "ARCHIVE 01",
+            "OpsDeck",
+            [
+                "Self-hosted Linux control panel &",
+                "AI agent deploy hub (Docker, SSH, MCP).",
+            ],
+            ["Python", "TypeScript", "Docker"],
+            t.fremen,
+            ops_motif,
+            repo_stars.get("opsdeck", 0),
+        ),
+        "kestreltv": _archive_card_base(
+            t,
+            "ARCHIVE 02",
+            "KestrelTV",
+            [
+                "Performance-focused Android TV fork",
+                "of Nuvio TV hardened for Media3.",
+            ],
+            ["Kotlin", "Compose", "Media3"],
+            ktv_accent,
+            ktv_motif,
+            repo_stars.get("kestreltv", 0),
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. Spice Harvest KPI Card (900 x 176 — calm, bold, ultra-legible)
 # ---------------------------------------------------------------------------
 def build_spice_harvest(t: Theme, stats: dict) -> str:
     w, h = 900, 176
@@ -255,7 +390,8 @@ def build_spice_harvest(t: Theme, stats: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 2. Custom Original Shai-Hulud Contribution Graph (900 x 194)
+# 3. Custom Original Shai-Hulud Contribution Graph (900 x 194)
+#    Head leads along path + dissolving sand wake plume + breathing spice tiles
 # ---------------------------------------------------------------------------
 def _cell_center(col: int, row: int, gx: float, gy: float, cell: float, gap: float) -> tuple[float, float]:
     return (gx + col * (cell + gap) + cell / 2.0, gy + row * (cell + gap) + cell / 2.0)
@@ -328,14 +464,25 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
                 stroke = t.fremen_glow if t.name == "dark" else t.fremen
             extra = ""
             if cnt >= 15:
-                extra = f' filter="url(#ibadGlow)"'
+                extra = ' filter="url(#ibadGlow)"'
                 spice_nodes.append((ci, ri, cnt))
             elif cnt > 0:
                 spice_nodes.append((ci, ri, cnt))
-            rects.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.6" '
-                f'fill="{fill}" stroke="{stroke}" stroke-width="0.6"{extra}/>'
-            )
+
+            if cnt >= 2:
+                dur_b = 3.2 + (ci % 5) * 0.45
+                begin_b = (ri * 0.35 + (ci % 4) * 0.25)
+                rects.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.6" '
+                    f'fill="{fill}" stroke="{stroke}" stroke-width="0.6"{extra}>'
+                    f'<animate attributeName="opacity" values="0.82;1;0.82" dur="{dur_b:.2f}s" begin="{begin_b:.2f}s" repeatCount="indefinite"/>'
+                    f'</rect>'
+                )
+            else:
+                rects.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.6" '
+                    f'fill="{fill}" stroke="{stroke}" stroke-width="0.6"{extra}/>'
+                )
 
     anchors: list[tuple[float, float]] = [(gx - 30, gy + 3 * (cell + gap) + cell / 2)]
     sampled_cols = [4, 10, 17, 24, 31, 38, 45, n_cols - 1]
@@ -366,13 +513,27 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
             f'</circle>'
         )
 
+    # Shai-Hulud chain: k = 19..14 dissolving sand wake, k = 13..0 articulated body + maw
+    # More negative begin = started earlier = further ahead along #wormTrack, so head (k=0) leads!
     dur = 19.0
     n_seg = 14
+    n_wake = 6
+    total_trail = n_seg + n_wake
+    dust_color = t.spice_bright if t.name == "dark" else t.spice
     seg_els = []
-    for i in range(n_seg - 1, -1, -1):
-        delay = -((n_seg - 1 - i) * 0.145)
-        progress = i / (n_seg - 1)
-        if i == 0:
+
+    for k in range(total_trail - 1, -1, -1):
+        delay = -((total_trail - 1 - k) * 0.145)
+        if k >= n_seg:
+            wake_idx = k - n_seg  # 0 (right behind tail) .. 5 (furthest back)
+            wake_t = wake_idx / max(1, n_wake - 1)
+            r_dust = 5.4 - wake_t * 3.2
+            op_dust = 0.42 - wake_t * 0.32
+            shape = (
+                f'<circle cx="0" cy="0" r="{r_dust:.2f}" fill="{dust_color}" '
+                f'opacity="{op_dust:.2f}" filter="url(#dustBlur)"/>'
+            )
+        elif k == 0:
             shape = (
                 f'<ellipse cx="0" cy="0" rx="10.8" ry="8.8" fill="{t.worm_body}" stroke="{t.worm_ridge}" stroke-width="1.4"/>'
                 f'<ellipse cx="2.6" cy="0" rx="5.6" ry="5.2" fill="{t.worm_maw}"/>'
@@ -380,6 +541,7 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
                 f'<path d="M 1 -5 L 5 -1.6 L 1 0 L 5 1.6 L 1 5" fill="none" stroke="{t.sun_core}" stroke-width="0.9" opacity="0.88"/>'
             )
         else:
+            progress = k / (n_seg - 1)
             rx = 9.2 - progress * 5.4
             ry = 7.8 - progress * 5.0
             shape = (
@@ -406,6 +568,9 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
       <feGaussianBlur stdDeviation="2.2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
+    <filter id="dustBlur" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
     <path id="wormTrack" d="{worm_path_d}" fill="none"/>
     """
     style = f".mono {{ font-family: {MONO_FONT}; }}"
@@ -425,7 +590,7 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
       <g clip-path="url(#gridClip)">
         {"".join(month_labels)}
         {"".join(rects)}
-        <path d="{worm_path_d}" fill="none" stroke="{t.spice}" stroke-width="1.2" stroke-dasharray="4 10" stroke-opacity="0.2"/>
+        <path d="{worm_path_d}" fill="none" stroke="{t.spice}" stroke-width="1.5" stroke-dasharray="4 10" stroke-opacity="0.28"/>
         {"".join(ripples)}
         {"".join(seg_els)}
       </g>
@@ -444,7 +609,7 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
         w, h,
         "Shai-Hulud — Contribution Graph Sandworm",
         defs, style, body,
-        "Custom procedural Shai-Hulud sandworm gliding across Assareth's live GitHub contribution graph.",
+        "Custom procedural Shai-Hulud sandworm gliding head-first with a dissolving sand wake across Assareth's live GitHub contribution graph.",
     )
 
 
@@ -469,6 +634,8 @@ def main() -> None:
     (DATA / "stats.json").write_text(json.dumps(summary_only, indent=2) + "\n", encoding="utf-8")
 
     for t in THEMES:
+        for key, svg in build_archive_cards(t, stats["repo_stars"]).items():
+            (ASSETS / f"archive_{key}_{t.name}.svg").write_text(svg, encoding="utf-8")
         (ASSETS / f"spice_harvest_{t.name}.svg").write_text(build_spice_harvest(t, stats), encoding="utf-8")
         (ASSETS / f"shai_hulud_{t.name}.svg").write_text(build_shai_hulud(t, stats), encoding="utf-8")
 
