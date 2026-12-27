@@ -7,32 +7,17 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner_light.svg" />
   <img src="./assets/banner_dark.svg" width="100%" alt="ASSARETH — Engineering the Unknown" />
 </picture>
-
-<a href="#-sietch-terminal--mentat-09"><strong>TERMINAL</strong></a>
-&nbsp;·&nbsp;
-<a href="#-imperial-archives"><strong>ARCHIVES</strong></a>
-&nbsp;·&nbsp;
-<a href="#-spice-harvest"><strong>TELEMETRY</strong></a>
-&nbsp;·&nbsp;
-<a href="#-shai-hulud"><strong>SHAI-HULUD</strong></a>
-&nbsp;·&nbsp;
-<a href="https://github.com/Assareth?tab=repositories"><strong>ALL REPOS ↗</strong></a>
 </div>
-
-<h3 align="center">▸ SIETCH TERMINAL // MENTAT-09</h3>
 
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/fremen_portrait_dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/fremen_portrait_light.svg" />
-  <img src="./assets/fremen_portrait_dark.svg" width="100%" alt="Fremen portrait with glowing Eyes of Ibad and Mentat terminal displaying Ersi Zyka's engineering profile" />
+  <img src="./assets/fremen_portrait_dark.svg" width="100%" alt="Fremen portrait with glowing Eyes of Ibad and Ersi Zyka profile card" />
 </picture>
-
-<strong>Ersi Zyka</strong> (<code>Assareth</code>) — Computer Engineering student at the <strong>University of Pisa, Italy</strong>.<br />
-Building self-hosted systems, Linux automation tools, and efficient software across <strong>AI</strong>, <strong>Embodied AI</strong>, <strong>Robotics</strong>, and <strong>Systems Engineering</strong>.
 </div>
 
-<h3 align="center">▸ IMPERIAL ARCHIVES</h3>
+<h3 align="center">Featured Projects</h3>
 
 <table align="center" width="100%">
   <tr>
@@ -41,7 +26,7 @@ Building self-hosted systems, Linux automation tools, and efficient software acr
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_opsdeck_dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/archive_opsdeck_light.svg" />
-          <img src="./assets/archive_opsdeck_dark.svg" width="100%" alt="OpsDeck — Self-Hosted Linux Control Panel & AI Agent Deploy Hub" />
+          <img src="./assets/archive_opsdeck_dark.svg" width="100%" alt="OpsDeck — Self-hosted Linux control panel & AI agent deploy hub" />
         </picture>
       </a>
     </td>
@@ -50,54 +35,18 @@ Building self-hosted systems, Linux automation tools, and efficient software acr
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_kestreltv_dark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="./assets/archive_kestreltv_light.svg" />
-          <img src="./assets/archive_kestreltv_dark.svg" width="100%" alt="KestrelTV — Android TV Media Player Fork" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://github.com/Assareth/KestrelMobile">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_kestrelmobile_dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/archive_kestrelmobile_light.svg" />
-          <img src="./assets/archive_kestrelmobile_dark.svg" width="100%" alt="KestrelMobile — Android Media Client Fork" />
-        </picture>
-      </a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://github.com/Assareth/KestrelAddon">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_kestreladdon_dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/archive_kestreladdon_light.svg" />
-          <img src="./assets/archive_kestreladdon_dark.svg" width="100%" alt="KestrelAddon — Self-Hosted Stremio & KestrelTV Addon" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="https://github.com/Assareth/clean-metadata-ai-watermarks">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_cleaner_dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/archive_cleaner_light.svg" />
-          <img src="./assets/archive_cleaner_dark.svg" width="100%" alt="clean-metadata-ai-watermarks — Dockerized Telegram Privacy Cleaner" />
-        </picture>
-      </a>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="https://github.com/Assareth/telegram-video-downloader-userbot">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/archive_userbot_dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/archive_userbot_light.svg" />
-          <img src="./assets/archive_userbot_dark.svg" width="100%" alt="telegram-video-downloader-userbot — Self-Hosted Telethon Userbot" />
+          <img src="./assets/archive_kestreltv_dark.svg" width="100%" alt="KestrelTV — Performance-focused Android TV fork of Nuvio TV" />
         </picture>
       </a>
     </td>
   </tr>
 </table>
 
-<h3 align="center">▸ SPICE HARVEST</h3>
+<p align="center">
+  <a href="https://github.com/Assareth?tab=repositories">View all repositories ↗</a>
+</p>
+
+<h3 align="center">Activity</h3>
 
 <div align="center">
 <picture>
@@ -106,8 +55,6 @@ Building self-hosted systems, Linux automation tools, and efficient software acr
   <img src="./assets/spice_harvest_dark.svg" width="100%" alt="Spice Harvest — Live public GitHub metrics and language distribution" />
 </picture>
 </div>
-
-<h3 align="center">▸ SHAI-HULUD</h3>
 
 <div align="center">
 <picture>

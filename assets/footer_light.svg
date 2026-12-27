@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 68" width="1040" height="68" role="img" aria-label="Arrakis Footer — The Spice Must Flow">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 54" width="900" height="54" role="img" aria-label="Arrakis Footer — The Spice Must Flow">
 <title>Arrakis Footer — The Spice Must Flow</title>
 <defs>
 
-    <clipPath id="ftClip"><rect width="1040" height="68" rx="12"/></clipPath>
+    <clipPath id="ftClip"><rect width="900" height="54" rx="12"/></clipPath>
     <linearGradient id="ftBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#FBF6EE"/>
       <stop offset="100%" stop-color="#EDE1CF"/>
@@ -19,16 +19,13 @@
 </style>
 
     <g clip-path="url(#ftClip)">
-      <rect width="1040" height="68" fill="url(#ftBg)"/>
-      <path d="M 0 56 Q 260 36 520 50 T 1040 48 L 1040 68 L 0 68 Z" fill="#C89F72" opacity="0.55"/>
-      <text x="520" y="29" text-anchor="middle" class="mono" font-size="14" font-weight="600" letter-spacing="4.2" fill="#6E441F">
-        "THE SPICE MUST FLOW."
+      <rect width="900" height="54" fill="url(#ftBg)"/>
+      <path d="M 0 46 Q 225 28 450 40 T 900 38 L 900 54 L 0 54 Z" fill="#C89F72" opacity="0.52"/>
+      <text x="450" y="30" text-anchor="middle" class="mono" font-size="14.5" font-weight="600" letter-spacing="4.5" fill="#6E441F">
+        &quot;THE SPICE MUST FLOW.&quot;
       </text>
-      <text x="520" y="49" text-anchor="middle" class="mono" font-size="11.2" letter-spacing="1.8" fill="#4F3926">
-        ASSARETH // ERSI ZYKA · UNIVERSITY OF PISA · PROCEDURAL SVG &amp; GITHUB ACTIONS
-      </text>
-      <circle class="beat" cx="520" cy="60" r="2.2" fill="#1F6BB8"/>
-      <rect x="0.75" y="0.75" width="1038.5" height="66.5" rx="11.25" fill="none" stroke="#8C6239" stroke-width="1"/>
+      <circle class="beat" cx="450" cy="44" r="2.2" fill="#1F6BB8"/>
+      <rect x="0.75" y="0.75" width="898.5" height="52.5" rx="11.25" fill="none" stroke="#8C6239" stroke-width="1"/>
     </g>
     
 </svg>

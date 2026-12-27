@@ -1,6 +1,5 @@
-"""Generate dynamic data-driven Arrakis SVGs from public GitHub API data.
+"""Generate calm, high-legibility dynamic Arrakis SVGs from public GitHub API data.
 
-Tuned for crisp legibility on GitHub's ~846px README column and mobile screens.
 Produces:
   - data/stats.json
   - assets/spice_harvest_{dark,light}.svg
@@ -150,30 +149,30 @@ def summarize(raw: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 1. Spice Harvest Telemetry Card (1000 x 214 — compact & bold!)
+# 1. Spice Harvest KPI Card (900 x 176 — calm, bold, ultra-legible)
 # ---------------------------------------------------------------------------
 def build_spice_harvest(t: Theme, stats: dict) -> str:
-    w, h = 1000, 214
+    w, h = 900, 176
 
     metrics = [
-        ("SPICE HARVESTED", f"{stats['total_contributions']}", "contributions / 12m", t.spice_bright if t.name == "dark" else t.spice_deep),
-        ("COMMIT SIGNALS", f"{stats['public_commits']}", "public commits", t.fremen),
-        ("ARCHIVE VAULTS", f"{stats['public_repos_total']}", f"{stats['public_repos_original']} orig · {stats['public_repos_forks']} fork", t.text),
-        ("IMPERIAL STARS", f"{stats['public_stars']}", "public repos", t.spice),
-        ("ACTIVE SOLS", f"{stats['active_days']}", f"peak {stats['peak_day_count']} / day", t.fremen),
+        ("Contributions", f"{stats['total_contributions']}", t.spice_bright if t.name == "dark" else t.spice_deep),
+        ("Commits", f"{stats['public_commits']}", t.fremen),
+        ("Repositories", f"{stats['public_repos_total']}", t.text),
+        ("Stars", f"{stats['public_stars']}", t.spice),
     ]
 
     cells_svg = []
     col_w = (w - 40) / len(metrics)
-    for i, (label, val, sub, accent) in enumerate(metrics):
+    for i, (label, val, accent) in enumerate(metrics):
         cx = 20 + i * col_w
         if i > 0:
-            cells_svg.append(f'<line x1="{cx:.1f}" y1="48" x2="{cx:.1f}" y2="120" stroke="{t.border}" stroke-width="1" stroke-dasharray="3 4"/>')
+            cells_svg.append(
+                f'<line x1="{cx:.1f}" y1="26" x2="{cx:.1f}" y2="88" stroke="{t.border}" stroke-width="1" stroke-dasharray="3 4"/>'
+            )
         cells_svg.append(
             f'<g>'
-            f'<text x="{cx + col_w / 2:.1f}" y="60" text-anchor="middle" class="mono" font-size="11" font-weight="600" letter-spacing="1.2" fill="{t.text_dim}">{xml_esc(label)}</text>'
-            f'<text x="{cx + col_w / 2:.1f}" y="100" text-anchor="middle" class="sans" font-size="38" font-weight="700" fill="{accent}">{xml_esc(val)}</text>'
-            f'<text x="{cx + col_w / 2:.1f}" y="118" text-anchor="middle" class="mono" font-size="11.2" fill="{t.text_muted}">{xml_esc(sub)}</text>'
+            f'<text x="{cx + col_w / 2:.1f}" y="60" text-anchor="middle" class="sans" font-size="40" font-weight="700" fill="{accent}">{xml_esc(val)}</text>'
+            f'<text x="{cx + col_w / 2:.1f}" y="84" text-anchor="middle" class="mono" font-size="13" fill="{t.text_muted}">{xml_esc(label)}</text>'
             f'</g>'
         )
 
@@ -187,70 +186,60 @@ def build_spice_harvest(t: Theme, stats: dict) -> str:
         "Dockerfile": t.text_dim,
         "Kotlin": t.fremen,
     }
-    bar_x, bar_y, bar_w, bar_h = 28, 154, w - 56, 14
+    bar_x, bar_y, bar_w, bar_h = 30, 118, w - 60, 12
+    langs = stats["top_langs_original"][:4]
+    total_pct = sum(l["pct"] for l in langs) or 100.0
     segs = []
     legend = []
     cur_x = bar_x
-    langs = stats["top_langs_original"]
-    total_pct = sum(l["pct"] for l in langs) or 100.0
     for i, lang in enumerate(langs):
-        sw = max(4.0, bar_w * (lang["pct"] / total_pct))
+        sw = max(6.0, bar_w * (lang["pct"] / total_pct))
         if i == len(langs) - 1:
             sw = max(0.0, (bar_x + bar_w) - cur_x)
         col = lang_colors.get(lang["name"], t.spice)
         segs.append(
             f'<rect x="{cur_x:.1f}" y="{bar_y}" width="0" height="{bar_h}" fill="{col}">'
-            f'<animate attributeName="width" from="0" to="{sw:.1f}" dur="1.0s" begin="{0.2 + i * 0.1:.2f}s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>'
+            f'<animate attributeName="width" from="0" to="{sw:.1f}" dur="0.9s" begin="{0.15 + i * 0.08:.2f}s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>'
             f'</rect>'
         )
-        lx = 28 + i * 184
+        lx = 30 + i * 215
         legend.append(
             f'<g>'
-            f'<rect x="{lx}" y="182" width="10" height="10" rx="2" fill="{col}"/>'
-            f'<text x="{lx + 16}" y="191.5" class="mono" font-size="12" fill="{t.text_muted}">{xml_esc(lang["name"])} · {lang["pct"]:.1f}%</text>'
+            f'<rect x="{lx}" y="146" width="11" height="11" rx="2.5" fill="{col}"/>'
+            f'<text x="{lx + 18}" y="156" class="mono" font-size="13.5" fill="{t.text_muted}">{xml_esc(lang["name"])} {lang["pct"]:.1f}%</text>'
             f'</g>'
         )
         cur_x += sw
 
     defs = f"""
     <clipPath id="shClip"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-    <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/></clipPath>
+    <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6"/></clipPath>
     <linearGradient id="shBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{t.surface}"/>
       <stop offset="100%" stop-color="{t.bg_deep}"/>
     </linearGradient>
     <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t.fremen}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t.fremen}" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="{t.fremen}" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="{t.fremen}" stop-opacity="0"/>
     </linearGradient>
     """
     style = f"""
     .mono {{ font-family: {MONO_FONT}; }}
     .sans {{ font-family: {SANS_FONT}; }}
-    .sweep {{ animation: sweep 8s linear infinite; }}
-    @keyframes sweep {{ from {{ transform: translateX(-260px); }} to {{ transform: translateX(1260px); }} }}
+    .sweep {{ animation: sweep 8.5s linear infinite; }}
+    @keyframes sweep {{ from {{ transform: translateX(-240px); }} to {{ transform: translateX(1140px); }} }}
     """
     body = f"""
     <g clip-path="url(#shClip)">
       <rect width="{w}" height="{h}" fill="url(#shBg)"/>
-      <rect class="sweep" x="0" y="0" width="220" height="{h}" fill="url(#sweep)"/>
-
-      <rect width="{w}" height="32" fill="{t.surface_alt}"/>
-      <line x1="0" y1="32" x2="{w}" y2="32" stroke="{t.border}" stroke-width="1"/>
-      <g class="mono" font-size="11.5" letter-spacing="1.8">
-        <circle cx="20" cy="16" r="3.4" fill="{t.spice}"/>
-        <text x="34" y="20" fill="{t.text_muted}">SPICE_HARVEST // PUBLIC TELEMETRY</text>
-        <text x="{w - 20}" y="20" text-anchor="end" fill="{t.text_dim}">SYNC: {xml_esc(stats["updated_at"])}</text>
-      </g>
+      <rect class="sweep" x="0" y="0" width="210" height="{h}" fill="url(#sweep)"/>
 
       {"".join(cells_svg)}
 
-      <line x1="28" y1="130" x2="{w - 28}" y2="130" stroke="{t.border}" stroke-width="0.9"/>
+      <line x1="30" y1="102" x2="{w - 30}" y2="102" stroke="{t.border}" stroke-width="0.9"/>
 
-      <text x="28" y="147" class="mono" font-size="10.8" font-weight="600" letter-spacing="1.3" fill="{t.text_dim}">ORIGINAL PUBLIC REPOS // LANGUAGES</text>
-      <text x="{w - 28}" y="147" text-anchor="end" class="mono" font-size="10.8" letter-spacing="0.8" fill="{t.text_dim}">+ FORKS: KOTLIN · JAVA · C/C++</text>
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="{t.grid_empty}"/>
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="{t.grid_empty}"/>
       <g clip-path="url(#barClip)">{"".join(segs)}</g>
       {"".join(legend)}
 
@@ -259,14 +248,14 @@ def build_spice_harvest(t: Theme, stats: dict) -> str:
     """
     return svg_wrap(
         w, h,
-        "Spice Harvest — Live GitHub Telemetry",
+        "Spice Harvest — Public GitHub Activity",
         defs, style, body,
-        "Live public GitHub metrics styled as an Imperial Spice Harvest readout.",
+        "Clean public GitHub metrics and original repository language distribution.",
     )
 
 
 # ---------------------------------------------------------------------------
-# 2. Custom Original Shai-Hulud Contribution Graph Engine (1000 x 228)
+# 2. Custom Original Shai-Hulud Contribution Graph (900 x 194)
 # ---------------------------------------------------------------------------
 def _cell_center(col: int, row: int, gx: float, gy: float, cell: float, gap: float) -> tuple[float, float]:
     return (gx + col * (cell + gap) + cell / 2.0, gy + row * (cell + gap) + cell / 2.0)
@@ -290,14 +279,14 @@ def _smooth_catmull_path(pts: list[tuple[float, float]]) -> str:
 
 
 def build_shai_hulud(t: Theme, stats: dict) -> str:
-    w, h = 1000, 228
+    w, h = 900, 194
     weeks = stats["weeks"][-53:]
     n_cols = len(weeks)
-    cell = 14.3
-    gap = 3.6
+    cell = 13.2
+    gap = 3.1
     grid_w = n_cols * cell + (n_cols - 1) * gap
     gx = (w - grid_w) / 2.0
-    gy = 56.0
+    gy = 34.0
 
     rects = []
     ripples = []
@@ -310,10 +299,10 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
         days = week["contributionDays"]
         if days:
             m = datetime.strptime(days[0]["date"], "%Y-%m-%d").strftime("%b").upper()
-            if m != last_month and (ci - last_month_col) >= 3 and ci < n_cols - 2:
+            if m != last_month and (ci - last_month_col) >= 4 and ci < n_cols - 2:
                 mx = gx + ci * (cell + gap)
                 month_labels.append(
-                    f'<text x="{mx:.1f}" y="{gy - 8:.1f}" class="mono" font-size="10.8" font-weight="600" letter-spacing="1.0" fill="{t.text_dim}">{m}</text>'
+                    f'<text x="{mx:.1f}" y="{gy - 8:.1f}" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.8" fill="{t.text_dim}">{m}</text>'
                 )
                 last_month = m
                 last_month_col = ci
@@ -344,11 +333,11 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
             elif cnt > 0:
                 spice_nodes.append((ci, ri, cnt))
             rects.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.8" '
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.6" '
                 f'fill="{fill}" stroke="{stroke}" stroke-width="0.6"{extra}/>'
             )
 
-    anchors: list[tuple[float, float]] = [(gx - 34, gy + 3 * (cell + gap) + cell / 2)]
+    anchors: list[tuple[float, float]] = [(gx - 30, gy + 3 * (cell + gap) + cell / 2)]
     sampled_cols = [4, 10, 17, 24, 31, 38, 45, n_cols - 1]
     for idx, sc in enumerate(sampled_cols):
         nearby = [n for n in spice_nodes if abs(n[0] - sc) <= 3]
@@ -359,10 +348,10 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
             row_wave = max(0, min(6, int(round(3 + 2.1 * math.sin(idx * 1.15 + 0.5)))))
             px, py = _cell_center(sc, row_wave, gx, gy, cell, gap)
         anchors.append((px, py))
-    anchors.append((gx + grid_w + 40, gy + 2.2 * (cell + gap)))
-    anchors.append((gx + grid_w + 16, gy + 6.9 * (cell + gap)))
+    anchors.append((gx + grid_w + 36, gy + 2.2 * (cell + gap)))
+    anchors.append((gx + grid_w + 14, gy + 6.9 * (cell + gap)))
     anchors.append((gx + grid_w * 0.5, gy + 7.2 * (cell + gap)))
-    anchors.append((gx - 20, gy + 6.6 * (cell + gap)))
+    anchors.append((gx - 18, gy + 6.6 * (cell + gap)))
     anchors.append(anchors[0])
 
     worm_path_d = _smooth_catmull_path(anchors)
@@ -371,8 +360,8 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
     for i, (ci, ri, _) in enumerate(top_nodes):
         rx, ry = _cell_center(ci, ri, gx, gy, cell, gap)
         ripples.append(
-            f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="7" fill="none" stroke="{t.fremen if i < 2 else t.spice_bright}" stroke-width="1.2" opacity="0.72">'
-            f'<animate attributeName="r" values="6;19" dur="3.4s" begin="{i * 0.7:.1f}s" repeatCount="indefinite"/>'
+            f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="6.5" fill="none" stroke="{t.fremen if i < 2 else t.spice_bright}" stroke-width="1.2" opacity="0.72">'
+            f'<animate attributeName="r" values="5.5;18" dur="3.4s" begin="{i * 0.7:.1f}s" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0.78;0" dur="3.4s" begin="{i * 0.7:.1f}s" repeatCount="indefinite"/>'
             f'</circle>'
         )
@@ -385,19 +374,19 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
         progress = i / (n_seg - 1)
         if i == 0:
             shape = (
-                f'<ellipse cx="0" cy="0" rx="11.5" ry="9.4" fill="{t.worm_body}" stroke="{t.worm_ridge}" stroke-width="1.4"/>'
-                f'<ellipse cx="2.8" cy="0" rx="6.0" ry="5.6" fill="{t.worm_maw}"/>'
-                f'<ellipse cx="3.4" cy="0" rx="3.1" ry="3.1" fill="{t.worm_furnace}" opacity="0.88"/>'
-                f'<path d="M 1 -5.5 L 5.5 -1.8 L 1 0 L 5.5 1.8 L 1 5.5" fill="none" stroke="{t.sun_core}" stroke-width="0.9" opacity="0.88"/>'
+                f'<ellipse cx="0" cy="0" rx="10.8" ry="8.8" fill="{t.worm_body}" stroke="{t.worm_ridge}" stroke-width="1.4"/>'
+                f'<ellipse cx="2.6" cy="0" rx="5.6" ry="5.2" fill="{t.worm_maw}"/>'
+                f'<ellipse cx="3.2" cy="0" rx="2.9" ry="2.9" fill="{t.worm_furnace}" opacity="0.88"/>'
+                f'<path d="M 1 -5 L 5 -1.6 L 1 0 L 5 1.6 L 1 5" fill="none" stroke="{t.sun_core}" stroke-width="0.9" opacity="0.88"/>'
             )
         else:
-            rx = 9.8 - progress * 5.8
-            ry = 8.4 - progress * 5.4
+            rx = 9.2 - progress * 5.4
+            ry = 7.8 - progress * 5.0
             shape = (
                 f'<ellipse cx="0" cy="0" rx="{rx:.2f}" ry="{ry:.2f}" '
-                f'fill="{t.worm_body}" stroke="{t.worm_ridge}" stroke-width="{1.25 - progress * 0.55:.2f}" '
+                f'fill="{t.worm_body}" stroke="{t.worm_ridge}" stroke-width="{1.2 - progress * 0.5:.2f}" '
                 f'stroke-opacity="{0.92 - progress * 0.35:.2f}"/>'
-                f'<line x1="-1.4" y1="{-ry * 0.72:.2f}" x2="-1.4" y2="{ry * 0.72:.2f}" stroke="{t.spice_deep}" stroke-width="1"/>'
+                f'<line x1="-1.2" y1="{-ry * 0.72:.2f}" x2="-1.2" y2="{ry * 0.72:.2f}" stroke="{t.spice_deep}" stroke-width="0.9"/>'
             )
         seg_els.append(
             f'<g>{shape}'
@@ -408,38 +397,30 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
 
     defs = f"""
     <clipPath id="whClip"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-    <clipPath id="gridClip"><rect x="{gx - 12:.1f}" y="36" width="{grid_w + 24:.1f}" height="156" rx="8"/></clipPath>
+    <clipPath id="gridClip"><rect x="{gx - 10:.1f}" y="12" width="{grid_w + 20:.1f}" height="148" rx="8"/></clipPath>
     <linearGradient id="whBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{t.surface}"/>
       <stop offset="100%" stop-color="{t.bg_deep}"/>
     </linearGradient>
     <filter id="ibadGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <path id="wormTrack" d="{worm_path_d}" fill="none"/>
     """
     style = f".mono {{ font-family: {MONO_FONT}; }}"
 
-    lg_x = w - 180
-    lg_y = 205
     swatches = [t.grid_empty, t.grid_lvl1, t.grid_lvl2, t.grid_lvl3, t.grid_lvl4]
+    lg_right = gx + grid_w
+    sw_start = lg_right - 46 - (5 * 16)
     swatch_els = [
-        f'<rect x="{lg_x + i * 16}" y="{lg_y - 10}" width="12" height="12" rx="2.4" fill="{col}" stroke="{t.border}" stroke-width="0.6"/>'
+        f'<rect x="{sw_start + i * 16:.1f}" y="162" width="12" height="12" rx="2.4" fill="{col}" stroke="{t.border}" stroke-width="0.6"/>'
         for i, col in enumerate(swatches)
     ]
 
     body = f"""
     <g clip-path="url(#whClip)">
       <rect width="{w}" height="{h}" fill="url(#whBg)"/>
-
-      <rect width="{w}" height="32" fill="{t.surface_alt}"/>
-      <line x1="0" y1="32" x2="{w}" y2="32" stroke="{t.border}" stroke-width="1"/>
-      <g class="mono" font-size="11.5" letter-spacing="1.8">
-        <circle cx="20" cy="16" r="3.4" fill="{t.worm_furnace}"/>
-        <text x="34" y="20" fill="{t.text_muted}">SHAI-HULUD // CONTRIBUTION TERRAIN</text>
-        <text x="{w - 20}" y="20" text-anchor="end" fill="{t.text_dim}">WORM SIGN: DETECTED</text>
-      </g>
 
       <g clip-path="url(#gridClip)">
         {"".join(month_labels)}
@@ -449,12 +430,12 @@ def build_shai_hulud(t: Theme, stats: dict) -> str:
         {"".join(seg_els)}
       </g>
 
-      <text x="{gx:.1f}" y="206" class="mono" font-size="11.4" letter-spacing="1.1" fill="{t.text_muted}">
-        {stats["total_contributions"]} CONTRIBUTIONS · {stats["active_days"]} ACTIVE SOLS · STREAK: {stats["longest_streak"]}D
+      <text x="{gx:.1f}" y="172.5" class="mono" font-size="12.5" fill="{t.text_muted}">
+        {stats["total_contributions"]} contributions · {stats["active_days"]} active days
       </text>
-      <text x="{lg_x - 10}" y="206" text-anchor="end" class="mono" font-size="10.8" letter-spacing="1.0" fill="{t.text_dim}">LOW</text>
+      <text x="{sw_start - 10:.1f}" y="172.5" text-anchor="end" class="mono" font-size="12" fill="{t.text_dim}">Less</text>
       {"".join(swatch_els)}
-      <text x="{lg_x + 5 * 16 + 4}" y="206" class="mono" font-size="10.8" letter-spacing="1.0" fill="{t.text_dim}">MELANGE</text>
+      <text x="{lg_right:.1f}" y="172.5" text-anchor="end" class="mono" font-size="12" fill="{t.text_dim}">More</text>
 
       <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="13.25" fill="none" stroke="{t.border_strong}" stroke-width="1.2" stroke-opacity="0.76"/>
     </g>
