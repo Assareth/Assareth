@@ -1,10 +1,10 @@
 {
   "login": "Assareth",
-  "updated_at": "2026-12-29 10:39 UTC",
-  "public_repos_total": 7,
-  "public_repos_original": 5,
+  "updated_at": "2026-12-30 10:28 UTC",
+  "public_repos_total": 8,
+  "public_repos_original": 6,
   "public_repos_forks": 2,
-  "public_stars": 6,
+  "public_stars": 9,
   "public_forks_received": 0,
   "repo_stars": {
     "vidvault-bot": 1,
@@ -13,42 +13,43 @@
     "kestrelmobile": 1,
     "kestreltv": 2,
     "kestreladdon": 0,
-    "assareth": 0
+    "assareth": 0,
+    "kairoos": 3
   },
   "followers": 2,
-  "total_contributions": 66,
+  "total_contributions": 67,
   "public_commits": 53,
   "public_prs": 0,
   "public_issues": 0,
-  "active_days": 15,
-  "longest_streak": 2,
+  "active_days": 16,
+  "longest_streak": 3,
   "peak_day_count": 28,
   "peak_day_date": "2026-09-09",
   "top_langs_original": [
     {
-      "name": "Python",
-      "bytes": 1459140,
-      "pct": 71.0
+      "name": "C",
+      "bytes": 4920241,
+      "pct": 32.7
     },
     {
-      "name": "TypeScript",
-      "bytes": 327981,
-      "pct": 16.0
+      "name": "Kotlin",
+      "bytes": 3982203,
+      "pct": 26.4
+    },
+    {
+      "name": "Python",
+      "bytes": 2206954,
+      "pct": 14.7
+    },
+    {
+      "name": "C++",
+      "bytes": 1860226,
+      "pct": 12.4
     },
     {
       "name": "JavaScript",
-      "bytes": 217197,
-      "pct": 10.6
-    },
-    {
-      "name": "Shell",
-      "bytes": 30340,
-      "pct": 1.5
-    },
-    {
-      "name": "CSS",
-      "bytes": 8927,
-      "pct": 0.4
+      "bytes": 830424,
+      "pct": 5.5
     }
   ]
 }
